@@ -1,0 +1,445 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 45px 20px;
+    background: #edf3f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+    color: #172b4d;
+}
+
+/* DISTRIBUCIÓN */
+#contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 45px;
+}
+
+/* JUEGO */
+#juego {
+    flex: 1;
+    text-align: center;
+    background: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.08);
+}
+
+#juego h1 {
+    margin: 0 0 10px;
+    font-size: 2.2em;
+    color: #123b62;
+    font-weight: 800;
+}
+
+#juego p {
+    color: #64748b;
+    font-size: 1em;
+    margin-bottom: 25px;
+}
+
+/* TABLERO: MISMO TAMAÑO */
+#tablero {
+    position: relative;
+    margin: 25px auto 10px;
+    width: 506px;
+    height: 506px;
+    background: #dcecf7;
+    border: 3px solid #123b62;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#tablero div {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    box-sizing: border-box;
+    background: #fafafa;
+    border: 1px solid #8eb9d5;
+    transition: background 0.2s ease;
+}
+
+/* EFECTO AL PASAR EL RATÓN */
+#tablero div:hover {
+    background: #91c5e5;
+}
+
+/* CHAT */
+#chat {
+    width: 350px;
+    height: 650px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.10);
+    border: 1px solid #e1eaf2;
+}
+
+/* CABECERA CHAT */
+#chat h2 {
+    margin: 0;
+    padding: 22px;
+    background: #123b62;
+    color: white;
+    font-size: 1.3em;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* PUNTUACIONES */
+#apartadoPuntos {
+    padding: 15px;
+    background: #e4eff8;
+    border-bottom: 1px solid #d5e0eb;
+    color: #123b62;
+}
+
+#apartadoPuntos h2 {
+    margin: 0 0 10px;
+    padding: 0;
+    background: transparent;
+    color: #123b62;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+#listaPuntos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#listaPuntos li {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 10px;
+    margin-top: 5px;
+    background: white;
+    border-radius: 6px;
+    font-size: 0.9em;
+    color: #243b53;
+}
+/* MENSAJES */
+#messages {
+    list-style: none;
+    margin: 0;
+    padding: 15px;
+    flex: 1;
+    overflow-y: auto;
+    background: #f7faff;
+}
+
+#messages > li {
+    padding: 12px 15px;
+    margin-bottom: 9px;
+    background: #e4eff8;
+    color: #243b53;
+    border-radius: 12px;
+    font-size: 0.95em;
+    overflow-wrap: anywhere;
+}
+
+/* FORMULARIO */
+#form {
+    background: white;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 65px;
+    border-top: 1px solid #e1eaf2;
+}
+
+#input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #d5e0eb;
+    border-radius: 20px;
+    font-size: 0.9em;
+    outline: none;
+    margin: 0;
+    color: #243b53;
+    background: #f7faff;
+}
+
+#input:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.12);
+}
+
+#form button {
+    height: 40px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 20px;
+    background: #1976b9;
+    color: white;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+    transition: background 0.2s;
+}
+
+#form button:hover {
+    background: #12598c;
+}
+
+#juego {
+    position: relative;
+}
+
+/* PANTALLA DE ESPERA */
+#pantallaEspera {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    padding: 30px;
+    background: rgb(150, 185, 202);
+    border: 2px solid #12598c;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    color: white;
+    border-radius: 12px;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+}
+
+#pantallaEspera h2 {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: white;
+    font-size: 1.7em;
+}
+
+#pantallaEspera #contadorEspera {
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Difuminar solamente el tablero */
+#juego #tablero {
+    transition: filter 0.3s;
+}
+
+#juego.esperando #tablero {
+    filter: blur(1px);
+}
+
+/* ZONA DEL JUEGO */
+#zonaJuego {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* FLOTA DE BARCOS */
+#flota {
+    width: 75px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+/* CADA BARCO */
+.barcoFlota {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+    min-height: 12px;
+}
+
+/* PARTES DEL BARCO */
+.parteBarco {
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    min-height: 12px;
+    flex-shrink: 0;
+    background: #1976b9;
+    border: 1px solid #12598c;
+    border-radius: 2px;
+}
+
+/* BARCO HUNDIDO */
+.barcoFlota.hundido .parteBarco {
+    background: red;
+    border-color: #a00000;
+}
+
+/* TURNO ACTUAL */
+#turnoActual {
+    padding: 12px;
+    background: #d5e8f7;
+    border: 3px solid #ffffff;
+    border-radius: 4px;
+    color: #123b62;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+/* PANTALLA FINAL DE PARTIDA */
+#pantallaFinal {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    padding: 30px;
+    background: rgb(150, 185, 202);
+    border: 2px solid #12598c;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    color: white;
+    border-radius: 12px;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+}
+
+#pantallaFinal h2 {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: white;
+    font-size: 1.7em;
+}
+
+#pantallaFinal #contadorPartida {
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* VICTORIA */
+#pantallaFinal.victoria {
+    background: #248b57;
+    border-color: #176b40;
+}
+
+/* DERROTA */
+#pantallaFinal.derrota {
+    background: #b83b3b;
+    border-color: #8e2222;
+}
+
+/* OCULTAR EL TABLERO AL TERMINAR */
+#juego.finalizado #tablero {
+    filter: blur(2px);
+}
+
+
+/* PANTALLA PARA INTRODUCIR EL NOMBRE */
+#pantallaNombre {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #edf3f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+/* FORMULARIO DEL NOMBRE */
+#formularioNombre {
+    width: 90%;
+    max-width: 420px;
+    padding: 40px 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.12);
+    text-align: center;
+}
+
+#formularioNombre h1 {
+    margin: 0 0 12px;
+    color: #123b62;
+    font-size: 2em;
+}
+
+#formularioNombre p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* FORMULARIO */
+#formNombre {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#nombreUsuario {
+    width: 100%;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid #d5e0eb;
+    border-radius: 8px;
+    font-size: 1em;
+    outline: none;
+    color: #243b53;
+    background: #f7faff;
+}
+
+#nombreUsuario:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.12);
+}
+
+#formNombre button {
+    height: 45px;
+    border: none;
+    border-radius: 8px;
+    background: #1976b9;
+    color: white;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#formNombre button:hover {
+    background: #12598c;
+}
+
+#juego.finalizado #tablero {
+    pointer-events: none;
+}

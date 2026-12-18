@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hundir la Flota</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- PANTALLA PARA INTRODUCIR EL NOMBRE -->
+    <div id="pantallaNombre">
+        <div id="formularioNombre">
+            <h1>Hundir la Flota</h1>
+            <p>Introduce tu nombre para entrar en la partida</p>
+
+            <form id="formNombre">
+                <input 
+                    type="text" 
+                    id="nombreUsuario" 
+                    placeholder="Tu nombre..."
+                    maxlength="20"
+                    required
+                    autocomplete="off"
+                >
+
+                <button type="submit">Entrar al juego</button>
+            </form>
+        </div>
+    </div>
+
+    <main id="contenedor">
+        <!-- APLICACIÓN DEL JUEGO -->
+        <section id="juego">
+            <h1>Hundir la Flota</h1>
+            <div id="zonaJuego">
+                <div id="flota"></div>
+                <div id="tablero"></div>
+            </div>
+
+            <!--PANTALLA DE ESPERA DEL TURNO DEL CONTRINCATNTE-->
+            <div id="pantallaEspera">
+                <h2>Turno de otro jugado...</h2>
+            </div>
+
+            <!-- PANTALLA FINAL DE PARTIDA -->
+            <div id="pantallaFinal">
+                <h2 id="mensajeFinal"></h2>
+                <p id="contadorPartida"></p>
+            </div>
+        </section>
+
+        <!-- APLICACIÓN DEL CHAT -->
+        <section id="chat">
+            <!-- PUNTUACIONES -->
+            <div id="apartadoPuntos">
+                <h2>Puntos</h2>
+                <ul id="listaPuntos"></ul>
+            </div>
+
+            <!-- TURNO ACTUAL -->
+            <div id="turnoActual">
+                Turno de: esperando...
+            </div>
+
+            <h2>Chat</h2>
+            <ul id="messages"></ul>
+            <form id="form">
+                <input id="input" autocomplete="off" placeholder="Escribe un mensaje...">
+                <button type="submit">Enviar</button>
+            </form>
+
+            <!--FIN DE PARTIDA-->
+        </section>
+    </main>
+
+    <!-- SOCKET.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- APLICACIÓN DEL CHAT Y NOMBRE -->
+    <script src="./js/chatSocket.js"></script>
+
+    <!-- APLICACIÓN DEL JUEGO -->
+    <script src="./js/TableroBarco.js"></script>
+
+</body>
+</html>
